@@ -1,0 +1,6 @@
+# Local database and binaries
+*.db
+*.db-shm
+*.db-wal
+/linkpulse
+/linkpulse.exe
