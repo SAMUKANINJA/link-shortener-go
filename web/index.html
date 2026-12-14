@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkPulse</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="logo"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
+      <span>LinkPulse</span>
+    </div>
+    <label class="lang">
+      <span class="sr" data-i18n="language">Language</span>
+      <select id="lang">
+        <option value="en">EN</option>
+        <option value="pt">PT</option>
+        <option value="es">ES</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="title">Short links with honest click stats</h1>
+      <p data-i18n="subtitle">Paste a long address, get a short one, and see who clicks, from where and on which device. Bots are kept out of the numbers.</p>
+    </section>
+
+    <section id="key-panel" class="card hidden">
+      <h2 data-i18n="keyTitle">API key needed</h2>
+      <p data-i18n="keyHelp">This server was started with API_KEY. Enter it to continue. It stays in this tab only.</p>
+      <form id="key-form" class="row">
+        <input id="key" type="password" autocomplete="off" required>
+        <button type="submit" data-i18n="keySave">Use key</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <form id="create" class="create" novalidate>
+        <label class="grow">
+          <span data-i18n="urlLabel">Long address</span>
+          <input id="url" type="url" placeholder="https://example.com/a/very/long/path?utm_source=newsletter" required maxlength="2048">
+        </label>
+        <label>
+          <span data-i18n="slugLabel">Custom slug (optional)</span>
+          <input id="slug" type="text" pattern="[A-Za-z0-9_-]{3,32}" maxlength="32" placeholder="spring-sale">
+        </label>
+        <label>
+          <span data-i18n="expiryLabel">Expires</span>
+          <select id="expiry">
+            <option value="0" data-i18n="never">Never</option>
+            <option value="24" data-i18n="day1">In 1 day</option>
+            <option value="168" data-i18n="days7">In 7 days</option>
+            <option value="720" data-i18n="days30">In 30 days</option>
+          </select>
+        </label>
+        <button type="submit" class="primary" data-i18n="shorten">Shorten</button>
+      </form>
+      <p id="form-msg" class="msg" role="status" aria-live="polite"></p>
+      <div id="result" class="result hidden">
+        <a id="result-link" target="_blank" rel="noopener"></a>
+        <button type="button" id="result-copy" data-i18n="copy">Copy</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-head">
+          <h2 data-i18n="yourLinks">Your links</h2>
+          <button type="button" id="refresh" class="ghost" data-i18n="refresh">Refresh</button>
+        </div>
+        <p id="empty" class="muted hidden" data-i18n="empty">No links yet. Shorten your first address above.</p>
+        <ul id="list" class="list"></ul>
+      </div>
+
+      <div class="card" id="stats-card">
+        <div class="card-head">
+          <h2 data-i18n="stats">Clicks</h2>
+          <select id="days" aria-label="Period">
+            <option value="7" data-i18n="last7">Last 7 days</option>
+            <option value="30" selected data-i18n="last30">Last 30 days</option>
+            <option value="90" data-i18n="last90">Last 90 days</option>
+          </select>
+        </div>
+        <p id="stats-empty" class="muted" data-i18n="pick">Pick a link to see its clicks.</p>
+        <div id="stats" class="hidden">
+          <p class="stats-target"><strong id="stats-slug"></strong> <span id="stats-url" class="muted"></span></p>
+          <div class="kpis">
+            <div><span id="k-clicks" class="kpi"></span><span data-i18n="clicks">clicks</span></div>
+            <div><span id="k-unique" class="kpi"></span><span data-i18n="unique">unique visitors</span></div>
+            <div><span id="k-bots" class="kpi"></span><span data-i18n="bots">bot hits ignored</span></div>
+          </div>
+          <svg id="chart" class="chart" role="img" aria-label="Clicks per day"></svg>
+          <div class="split">
+            <div>
+              <h3 data-i18n="referrers">Referrers</h3>
+              <ul id="referrers" class="bars"></ul>
+            </div>
+            <div>
+              <h3 data-i18n="devices">Devices</h3>
+              <ul id="devices" class="bars"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span data-i18n="footer">Single Go binary · SQLite · no tracking cookies</span>
+    · <a href="https://github.com/SAMUKANINJA/link-shortener-go" rel="noopener">GitHub</a>
+  </footer>
+</body>
+</html>
